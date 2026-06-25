@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Piki's House - Extra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    
+    <style>
+        /* Global Page Background */
+        body {
+            background-color: #622d5c;
+            background-image: url('wallpaper23.jpg'); 
+            background-size: cover;
+            background-position: center;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Outer Box Layout */
+        .main-container {
+            border: 1px solid #4b143e;
+            background: white;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 5px;
+        }
+
+        .welcome-banner, .header {
+            background-color: #4b143e;
+            color: white;
+            padding: 5px 10px;
+            font-weight: bold;
+            border: 1px solid #4b143e;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .sidebar { width: 30%; }
+        .main-content { width: 70%; }
+
+        .box {
+            border: 1px solid #4b143e;
+            margin-bottom: 10px;
+            background: white;
+        }
+
+        .box p {
+            padding: 10px;
+            margin: 0;
+        }
+        
+        /* Navigation Sidebar Items */
+        ul { 
+            list-style: "▷ "; 
+            padding-left: 25px; 
+            margin: 0;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        li:last-child { margin-bottom: 0; }
+
+        ul li a {
+            color: #4b143e;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        ul li a:hover {
+            color: #ff00a0;
+            text-decoration: underline;
+        }
+
+        /* Song Play Button Style */
+        .button {
+            padding: 10px 20px;
+            background-color: #82448D;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .button i { margin-right: 5px; }
+
+        /* THE DOOR MECHANICS FIX */
+        .door-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .door {
+            position: relative;
+            width: 150px;
+            height: 300px;
+            cursor: pointer;
+            background-color: black; /* Dark fallback background so it looks deep */
+            border: 2px solid #4b143e;
+            z-index: 1;
+        }
+
+        /* This handles your background picture behind the door image */
+        .door-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('background23.jpg'); /* Points directly to your space file */
+            background-size: cover;
+            background-position: center;
+            z-index: 2; /* Sits directly under the door sheet */
+        }
+
+        .door img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 1s ease;
+            transform-origin: left center; /* Swing out like a house door */
+            z-index: 3; /* Always stays on the top layer */
+        }
+
+        /* Retro Pop-up Box Style - Centering now fully controlled by JS to prevent drag jumping */
+        .error-window {
+            position: fixed;
+            width: 500px;
+            background-color: #C0C0C0;
+            border: 2px outset #ffffff;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+            z-index: 9999;
+            box-shadow: 0px 0px 8px 2px rgba(0, 0, 0, 0.5);
+            display: block; 
+        }
+
+        .message-container {
+            display: flex;
+            align-items: center; 
+            margin-top: 10px;
+        }
+
+        .error-icon {
+            width: 80px;  
+            height: 75px;
+            margin-right: 15px; 
+        }
+
+        .title-bar {
+            background-color: #080884;
+            color: #ffffff;
+            padding: 5px;
+            margin: -10px -10px 10px -10px;
+            cursor: move;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .error-title {
+            margin: 0;
+            font-weight: bold;
+            padding-left: 5px;
+        }
+
+        .error-message {
+            margin-top: 10px;
+            color: black;
+        }
+
+        .close-button {
+            cursor: pointer;
+            background-color: #C0C0C0;
+            color: #000000;
+            font-size: 14px;
+            font-weight: bold;
+            width: 30px;
+            height: 22px;
+            border: 2px outset #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-buttons {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .action-buttons button {
+            margin: 0 5px;
+            padding: 5px 25px;
+            background-color: #C0C0C0;
+            color: #000000;
+            border: 2px outset #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <center>
+        <div class="welcome-banner"><h1>Piki's Playground</h1></div> 
+    </center>
+  
+    <div class="content-wrapper">
+        <div class="sidebar">
+            <div class="box">
+                <div class="header">Navigate</div>
+                <ul>
+                    <li><a href="index.html">Site</a></li>
+                    <li><a href="indexcodes.html">Codes</a></li>
+                    <li><a href="indexextras.html">Extra</a></li>
+                </ul>
+            </div>
+          
+            <div class="box">
+                <div class="header">My Socials</div>
+                <ul>
+                    <li><a href="https://ppikishouse.straw.page/" target="_blank">My Strawpage</a></li>
+                    <li><a href="https://artfight.net/~pikishouse" target="_blank">My Art Fight</a></li>
+                    <li><a href="https://x.com/pikishouse" target="_blank">My Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="box">
+                <div class="header">Extra</div>
+                <p>
+                    Source: <a href="https://vpa.neocities.org/" target="_blank" style="color: #4b143e;">https://vpa.neocities.org/</a> <br><br>
+                    Check this song out! <br>
+                    
+                    <button class="button" onclick="toggleSound()">
+                        <i class="fas fa-play" id="play-icon"></i>
+                        <span id="play-text">PLAY</span>
+                    </button>
+
+                    <audio id="sound">
+                        <source src="JMSI.mp3" type="audio/mpeg">
+                    </audio>
+                </p>
+            </div>
+
+            <div class="box">
+                <div class="header">The Magic Door</div>
+                <p>Why don't you try opening this door?</p>
+                
+                <div class="door-container">
+                    <div class="door" onclick="openDoor()">
+                        <div class="door-background"></div>
+                        <img src="door.png" alt="Closed Door" id="doorImage">
+                    </div>
+                </div>
+                
+                <audio id="creakySound" src="creaky-door-sound.mp3"></audio>
+            </div>
+        </div>
+    </div>
+</div>
+
+<audio id="error-audio" src="ERROR.mp3"></audio>
+<audio id="bg-music" loop src="bng.mp3"></audio>
+
+<div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+    <button id="music-toggle-btn" onclick="toggleMusic(event)" style="background-color: #333; color: #fff; border: 2px solid #fff; padding: 10px 15px; font-size: 14px; font-family: monospace; cursor: pointer; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0,0,0,0.3);">
+        ▶ Play Music
+    </button>
+</div>
+
+<div id="error-window" class="error-window">
+    <div id="title-bar" class="title-bar">
+        <span class="error-title">Error</span>
+        <button id="close-button" class="close-button">X</button>
+    </div>
+    <div class="message-container">
+        <img src="error.png" class="error-icon" alt="icon">
+        <div class="error-message">
+            An error has occurred. Please contact your system administrator for assistance.
+        </div>
+    </div>
+    <div class="action-buttons">
+        <button id="ok-button">OK</button>
+    </div>
+</div>
+
+<script>
+    // 1. Inline Sound Track Controls
+    var audio = document.getElementById("sound");
+    function toggleSound() {
+        var icon = document.getElementById("play-icon");
+        var text = document.getElementById("play-text");
+        if (audio.paused) {
+            audio.play();
+            icon.className = "fas fa-pause";
+            text.innerText = "PAUSE";
+        } else {
+            audio.pause();
+            audio.currentTime = 0;
+            icon.className = "fas fa-play";
+            text.innerText = "PLAY";
+        }
+    }
+
+    // 2. Interactive Door Redirect Loop
+    function openDoor() {
+        var doorImage = document.getElementById("doorImage");
+        doorImage.style.transform = "rotateY(-110deg)"; /* Rotates neatly open */
+        
+        var creakySound = document.getElementById("creakySound");
+        creakySound.play();
+
+        setTimeout(function() {
+            window.location.href = "angel.html";
+        }, 1900);
+    }
+
+    window.addEventListener("pageshow", function() {
+        document.getElementById("doorImage").style.transform = "";
+    });
+
+    // 3. Global Audio Player Framework
+    var music = document.getElementById("bg-music");
+    var button = document.getElementById("music-toggle-btn");
+    music.volume = 0.1;
+
+    function toggleMusic(event) {
+        if (event) event.stopPropagation();
+        if (music.paused) {
+            music.play();
+            button.innerHTML = "⏸ Pause Music";
+        } else {
+            music.pause();
+            button.innerHTML = "▶ Play Music";
+        }
+    }
+
+    document.addEventListener('click', function startOnFirstClick() {
+        if (music.paused) {
+            music.play().then(() => {
+                button.innerHTML = "⏸️ Pause Music";
+                document.removeEventListener('click', startOnFirstClick);
+            }).catch(e => console.log("Interaction required first"));
+        }
+    });
+
+    // 4. Retro Popup Triggers & Endless Loop Functionality
+    var errorWindow = document.getElementById("error-window");
+    var closeButton = document.getElementById("close-button");
+    var okButton = document.getElementById("ok-button");
+    var errorSound = document.getElementById("error-audio");
+    
+    // Starts window as hidden out of the gate
+    errorWindow.style.display = "none";
+    setTimeout(showError, 5000);
+
+    function showError() {
+        errorWindow.style.display = "block";
+        
+        // Use standard pixel math to calculate the absolute center of the viewport perfectly without using CSS transforms
+        var topPos = (window.innerHeight - errorWindow.offsetHeight) / 2;
+        var leftPos = (window.innerWidth - errorWindow.offsetWidth) / 2;
+        
+        errorWindow.style.top = topPos + "px";
+        errorWindow.style.left = leftPos + "px";
+        
+        errorSound.play();
+    }
+
+    function hideAndScheduleReappear() {
+        errorWindow.style.display = "none";
+        setTimeout(showError, 20000); // Reappear after exactly 20 seconds
+    }
+
+    closeButton.addEventListener("click", hideAndScheduleReappear);
+    okButton.addEventListener("click", hideAndScheduleReappear);
+
+    // 5. Draggable Functionality for the Error Window
+    dragElement(errorWindow);
+
+    function dragElement(elmnt) {
+        var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+        var titleBar = document.getElementById("title-bar");
+        
+        if (titleBar) {
+            titleBar.onmousedown = dragMouseDown;
+        } else {
+            elmnt.onmousedown = dragMouseDown;
+        }
+
+        function dragMouseDown(e) {
+            e = e || window.event;
+            e.preventDefault();
+            // Get the mouse cursor position at startup
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            document.onmouseup = closeDragElement;
+            // Call a function whenever the cursor moves
+            document.onmousemove = elementDrag;
+        }
+
+        function elementDrag(e) {
+            e = e || window.event;
+            e.preventDefault();
+            // Calculate the new cursor position
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            
+            // Set the element's new position stably
+            elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+            elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        }
+
+        function closeDragElement() {
+            // Stop moving when mouse button is released
+            document.onmouseup = null;
+            document.onmousemove = null;
+        }
+    }
+</script>
+
+</body>
+</html>

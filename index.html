@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Piki's Playground</title>
+</head>
+
+<body style="background-image: url('wallpaper23.jpg'); background-size: cover; background-position: center;">
+<style>
+  body {
+    background-color: #622d5c; /* Light pink background */
+    font-family: sans-serif;
+  }
+
+  /* The outer thin pink border */
+  .main-container {
+    border: 1px solid #4b143e;
+    background: white;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 5px;
+  }
+
+  /* Pink banners at the top and bottom */
+  .welcome-banner, .footer, .header {
+    background-color: #4b143e;
+    color: white;
+    padding: 5px 10px;
+    font-weight: bold;
+    border: 1px solid #4b143e;
+  }
+
+  /* Layout for sidebar + main content */
+  .content-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .sidebar { width: 30%; }
+  .main-content { width: 70%; }
+
+  /* The specific box style from your image */
+  .box {
+    border: 1px solid #4b143e;
+    margin-bottom: 10px;
+    background: white;
+  }
+
+  .box p {
+    padding: 10px;
+    margin: 0;
+  }
+  
+  /* --- NEW VISUALLY APPEALING SIDEBAR STYLES --- */
+  ul { 
+    list-style: "▷ "; 
+    padding-left: 25px; 
+    margin: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  li {
+    margin-bottom: 12px; /* Smooth, uniform gaps instead of messy <br> tags */
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  li:last-child {
+    margin-bottom: 0; /* Cleans up the gap at the very bottom of the box */
+  }
+
+  ul li a {
+    color: #4b143e;        /* Dark purple to match your banners */
+    text-decoration: none; /* Removes the default line underneath */
+    transition: color 0.2s ease;
+  }
+
+  ul li a:hover {
+    color: #ff00a0;            /* Fun neon pink highlight when hovered! */
+    text-decoration: underline; /* Underline only shows when mouse is over it */
+  }
+  
+</style>
+
+<div class="main-container">
+  <center>
+    <div class="welcome-banner"><h1>Piki's Playground</h1></div> 
+  </center>
+  
+  <div class="content-wrapper">
+    <div class="sidebar">
+      
+      <div class="box">
+        <div class="header">Navigate</div>
+        <ul>
+          <li><a href="index.html">Site</a></li>
+          <li><a href="indexcodes.html">Codes</a></li>
+          <li><a href="indexextras.html">Extra</a></li>
+        </ul>
+      </div>
+      
+      <div class="box">
+        <div class="header">My Socials</div>
+        <ul>
+          <li><a href="https://ppikishouse.straw.page/" target="_blank">My Strawpage</a></li>
+          <li><a href="https://artfight.net/~pikishouse" target="_blank">My Art Fight</a></li>
+          <li><a href="https://x.com/pikishouse" target="_blank">My Twitter</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="main-content">
+      <div class="box">
+        <div class="header">Purpose</div>
+        <p>This is Piki's Playground, it contains codes and stuff I want to archive for learning purposes..<br><br>
+        My sources are mostly: The internet, Google Gemini, W3schools, neocities and my school lessons</p>
+		<p> I am still very much a beginner in coding, so please be considerate and don't harass me for
+		trying my best to simplify HTML, thank you. </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="bg-music" loop>
+    <source src="wheeloffortune.mp3" type="audio/mpeg">
+</audio>
+
+<div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+    <button id="music-toggle-btn" onclick="toggleMusic(event)" style="background-color: #333; color: #fff; border: 2px solid #fff; padding: 10px 15px; font-size: 14px; font-family: monospace; cursor: pointer; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0,0,0,0.3);">
+        ▶ Play Music
+    </button>
+</div>
+
+<script>
+    var music = document.getElementById("bg-music");
+    var button = document.getElementById("music-toggle-btn");
+    music.volume = 0.1;
+
+    function toggleMusic(event) {
+        if (event) event.stopPropagation(); 
+        if (music.paused) {
+            music.play();
+            button.innerHTML = "⏸ Pause Music";
+        } else {
+            music.pause();
+            button.innerHTML = "▶ Play Music";
+        }
+    }
+
+    document.addEventListener('click', function startOnFirstClick() {
+        if (music.paused) {
+            music.play().then(() => {
+                button.innerHTML = "⏸ Pause Music";
+                document.removeEventListener('click', startOnFirstClick);
+            }).catch(error => {
+                console.log("Playback prevented until user interacts.");
+            });
+        }
+    });
+</script>
+ 
+</body>
+</html>

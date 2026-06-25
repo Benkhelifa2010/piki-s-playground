@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Piki's Playground - Codes</title>
+<style>
+    h2, h3, h4 {
+        margin-top: 2px;    /* Shrinks space above the title */
+        margin-bottom: 2px; /* Shrinks space below the title */
+    }
+</style>
+</head>
+
+<body style="background-image: url('wallpaper23.jpg'); background-size: cover; background-position: center;">
+<ul type="circle">
+<style>
+  body {
+    background-color: #622d5c; /* Light pink background */
+    font-family: sans-serif;
+  }
+
+  /* The outer thin pink border */
+  .main-container {
+    border: 1px solid #4b143e;
+    background: white;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 5px;
+  }
+
+  /* Pink banners at the top and bottom */
+  .welcome-banner, .footer, .header {
+    background-color: #4b143e;
+    color: white;
+    padding: 5px 10px;
+    font-weight: bold;
+    border: 1px solid #4b143e;
+  }
+
+  /* Layout for sidebar + main content */
+  .content-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .sidebar { width: 30%; }
+  .main-content { width: 70%; }
+
+  /* The specific box style from your image */
+  .box {
+    border: 1px solid #4b143e;
+    margin-bottom: 10px;
+    background: white;
+  }
+
+  .box p {
+    padding: 10px;
+    margin: 0;
+  }
+  
+  /* --- NEW VISUALLY APPEALING SIDEBAR STYLES --- */
+  ul { 
+    list-style: "▷ "; 
+    padding-left: 25px; 
+    margin: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  li {
+    margin-bottom: 12px; /* Smooth, uniform gaps instead of messy <br> tags */
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  li:last-child {
+    margin-bottom: 0; /* Cleans up the gap at the very bottom of the box */
+  }
+
+  ul li a {
+    color: #4b143e;        /* Dark purple to match your banners */
+    text-decoration: none; /* Removes the default line underneath */
+    transition: color 0.2s ease;
+  }
+
+  ul li a:hover {
+    color: #ff00a0;            /* Fun neon pink highlight when hovered! */
+    text-decoration: underline; /* Underline only shows when mouse is over it */
+  }
+  
+
+  
+</style>
+
+<div class="main-container">
+  <center>
+    <div class="welcome-banner"><h1>Piki's Playground</h1></div> 
+  </center>
+  
+  <div class="content-wrapper">
+    <div class="sidebar">
+      
+      <div class="box">
+        <div class="header">Navigate</div>
+        <ul>
+          <li><a href="index.html">Site</a></li>
+          <li><a href="indexcodes.html">Codes</a></li>
+          <li><a href="indexextras.html">Extra</a></li>
+        </ul>
+      </div>
+      
+      <div class="box">
+        <div class="header">My Socials</div>
+        <ul>
+          <li><a href="https://ppikishouse.straw.page/" target="_blank">My Strawpage</a></li>
+          <li><a href="https://artfight.net/~pikishouse" target="_blank">My Art Fight</a></li>
+          <li><a href="https://x.com/pikishouse" target="_blank">My Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="box">
+	  <br>
+	  <center><a href="indexcodes.html"> <-- Previous Page </a><a href="indextest.html"> / Try coding --> </a></center> 
+	  <br>
+        <div class="header">Codes</div>
+       <p> <h2>-Adding links:</h2>
+	   <br>
+	  <div class="example-box">
+  <div style="border: 2px solid black;">
+  <div class="code-window">
+    <pre>
+ &lt;a href= "link"&gt; Name the link's site &lt;/a&gt;
+
+<h3>You can either put available links or HTMLs:</h3>
+ &lt;a href= "https://ppikishouse.straw.page/"&gt; My Strawpage &lt;/a&gt;
+
+ &lt;a href= "index.html"&gt; Main Page &lt;/a&gt;
+ 
+    </pre>
+	</div>
+  </div>
+  <p> <h2>-Ordered and Unordered lists:</h2>
+	   <br>
+	  <div class="example-box">
+  <div style="border: 2px solid black; padding: 20px; width: 500px; overflow-x: auto;">
+  <div class="code-window">
+    <pre>
+ <li><h3>Ordered Lists</h3></li>
+ You'll have around four types of lists you can use (numbers: 1,2,3 | lowercase letters: a,b,c |
+ uppercase letters: A,B,C | lowercase roman numerals: i, ii, iii | uppercase roman numerals: I, II, III )
+ 
+  &lt;ol type="1"&gt;
+   &lt;li&gt;Lorem&lt;/li&gt;
+   &lt;li&gt;Ipsum&lt;/li&gt;
+  &lt;/ol&gt;
+  <li><h3>Unordered Lists</h3></li>
+  You'll have around three types of lists you can use (Disc: • | Circle: ○ | Square: ■ )
+  
+  &lt;ul type="circle"&gt;
+   &lt;li&gt;Lorem&lt;/li&gt;
+   &lt;li&gt;Ipsum&lt;/li&gt;
+  &lt;/ul&gt;
+    </pre>
+	</div>
+  </div>
+  <p> <h2>-Creating Tables:</h2>
+	   <br>
+	  <div class="example-box">
+  <div style="border: 2px solid black; padding: 20px; width: 500px; overflow-x: auto;">
+  <div class="code-window">
+    <pre>
+ <li><h3>To create a simple table, you must know:</h3></li>
+ <h4>The main tag for tables</h4> &lt;table&gt; &lt;/table&gt;
+ <h4>Table rows</h4> &lt;tr&gt; &lt;/tr&gt;
+ <h4>Table cells</h4> &lt;td&gt; &lt;/td&gt;
+ <h4>Row/Column header</h4> &lt;th&gt; &lt;/th&gt;
+ <h4>Table title and name</h4> &lt;caption&gt; &lt;/caption&gt; 
+ <table border="2" bgcolor="#E0B0FF">
+ <caption> EXAMPLE OF A TABLE </caption>
+ <tr>
+ <th> Creator </th>
+ <th> Quote </th>
+ </tr>
+ <tr>
+ <td> Piki </td>
+ <td> "Truly" </td>
+ </tr>
+ </table>
+ <li><h3>THE CODE FOR IT IS:</h3></li>
+ &lt;table border="2" bgcolor="#E0B0FF"&gt;
+ &lt;caption&gt; EXAMPLE OF A TABLE &lt;/caption&gt;
+ &lt;tr&gt;
+ &lt;th&gt; Creator &lt;/th&gt;
+ &lt;th&gt; Quote &lt;/th>
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt; Piki &lt;/td&gt;
+ &lt;td&gt; "Truly" &lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/table&gt;
+    </pre>
+	</div>
+  </div>
+  <audio id="bg-music" loop>
+    <source src="st.mp3" type="audio/mpeg">
+</audio>
+
+<div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+    <button id="music-toggle-btn" onclick="toggleMusic(event)" style="background-color: #333; color: #fff; border: 2px solid #fff; padding: 10px 15px; font-size: 14px; font-family: monospace; cursor: pointer; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0,0,0,0.3);">
+        ▶ Play Music
+    </button>
+</div>
+
+<script>
+    var music = document.getElementById("bg-music");
+    var button = document.getElementById("music-toggle-btn");
+	music.volume = 0.1;
+
+    // Function for the top-right button click
+    function toggleMusic(event) {
+        if (event) event.stopPropagation(); // Prevents conflicting with the page click
+        if (music.paused) {
+            music.play();
+            button.innerHTML = "⏸ Pause Music";
+        } else {
+            music.pause();
+            button.innerHTML = "▶ Play Music";
+        }
+    }
+
+    // THE TRICK: Automatically starts music on the user's very first click anywhere on the page
+    document.addEventListener('click', function startOnFirstClick() {
+        if (music.paused) {
+            music.play().then(() => {
+                button.innerHTML = "⏸️ Pause Music";
+                // Remove this listener so future clicks don't interfere with the pause button
+                document.removeEventListener('click', startOnFirstClick);
+            }).catch(error => {
+                console.log("Playback prevented until user interacts.");
+            });
+        }
+    });
+</script>
+ 
+</head>
+
+</body>
+
+</html>

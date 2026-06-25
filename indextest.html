@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piki's Playground - HTML Editor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            height: 100%;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+        /* Container to split the screen */
+        .container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+        /* Left Side: Notepad++ style Editor */
+        .editor-side {
+            position: relative; /* Added so the absolute button aligns to this side */
+            width: 50%;
+            height: 100%;
+            background-color: #1e1e1e; /* Dark theme */
+            display: flex;
+            flex-direction: column;
+            border-right: 3px solid #444;
+        }
+        .label {
+            background-color: #2d2d2d;
+            color: #569cd6;
+            padding: 10px;
+            font-weight: bold;
+            font-family: monospace;
+            border-bottom: 1px solid #444;
+        }
+        textarea {
+            width: 100%;
+            height: 100%;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            padding: 15px;
+            padding-bottom: 60px; /* Added padding so your code text doesn't hide behind the button */
+            border: none;
+            resize: none;
+            outline: none;
+        }
+        
+        /* THE RETURN BUTTON STYLE (Bottom Left) */
+        .return-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 10; /* Keeps it layered on top of the textarea */
+            color: #569cd6; /* Matches your editor label blue */
+            text-decoration: none;
+            font-family: monospace;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(86, 156, 214, 0.3);
+            padding: 8px 16px;
+            border-radius: 4px;
+            background-color: rgba(45, 45, 45, 0.7);
+            backdrop-filter: blur(5px); /* Smooth background blur */
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Hover animation effects */
+        .return-btn:hover {
+            color: #ffffff;
+            border-color: #569cd6;
+            background-color: rgba(86, 156, 214, 0.2);
+            box-shadow: 0 0 10px rgba(86, 156, 214, 0.4);
+        }
+
+        /* Right Side: Live Web Preview */
+        .preview-side {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        .preview-label {
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 10px;
+            font-weight: bold;
+            border-bottom: 1px solid #ccc;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="editor-side">
+            <div class="label">Notepad++ Style Editor (Type here)</div>
+            <textarea id="code-input" placeholder="Type your HTML code here..." oninput="updatePreview()"></textarea>
+            
+            <a href="indexcodes.html" class="return-btn">←</a>
+        </div>
+
+        <div class="preview-side">
+            <div class="preview-label">Live Browser Preview (Result)</div>
+            <iframe id="preview-output"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function updatePreview() {
+            var code = document.getElementById("code-input").value;
+            var preview = document.getElementById("preview-output").contentWindow.document;
+            
+            preview.open();
+            preview.write(code);
+            preview.close();
+        }
+
+        window.onload = updatePreview;
+    </script>
+
+</body>
+</html>
